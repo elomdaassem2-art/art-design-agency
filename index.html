@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>ART DESIGN | وكالة إبداعية للدعاية والإعلان</title>
+<meta name="description" content="ART DESIGN - تصميمات إبداعية، دعاية وإعلان، طباعة وهدايا وكروت مناسبات.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --gold:#d6ad60;
+ --gold2:#f5d995;
+ --dark:#101010;
+ --card:#191919;
+ --muted:#aaa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Cairo',sans-serif;
+ background:var(--dark);
+ color:#fff;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1150px,90%);margin:auto}
+.gold{color:var(--gold)}
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ background:rgba(12,12,12,.88);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid rgba(214,173,96,.15);
+}
+.nav{
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:14px;color:#ddd;transition:.3s}
+nav a:hover{color:var(--gold)}
+.nav-btn,.btn{
+ display:inline-flex;justify-content:center;align-items:center;
+ gap:9px;padding:12px 24px;border-radius:8px;
+ background:linear-gradient(135deg,var(--gold2),var(--gold));
+ color:#17120a;font-weight:800;border:0;cursor:pointer;
+ transition:.3s;
+}
+.nav-btn:hover,.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #d6ad6030}
+.menu{display:none;background:none;color:white;border:0;font-size:27px}
+.hero{
+ min-height:740px;display:flex;align-items:center;
+ position:relative;overflow:hidden;padding:140px 0 90px;
+ background:
+ linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.5)),
+ url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85') center/cover;
+}
+.hero:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 20% 45%,#d6ad601b,transparent 40%);
+}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.eyebrow{
+ color:var(--gold);font-size:14px;font-weight:800;
+ letter-spacing:2px;margin-bottom:22px;
+}
+.hero h1{
+ font-size:clamp(42px,7vw,76px);
+ line-height:1.25;font-weight:900;margin-bottom:25px;
+}
+.hero h1 span{
+ color:var(--gold);
+ text-shadow:0 0 35px #d6ad6040;
+}
+.hero p{color:#d0d0d0;font-size:18px;line-height:2;max-width:620px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:35px}
+.btn-outline{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:12px 24px;border:1px solid #ffffff60;
+ border-radius:8px;font-weight:700;transition:.3s;
+}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-stats{
+ display:flex;gap:45px;margin-top:65px;flex-wrap:wrap;
+}
+.stat strong{display:block;font-size:27px;color:var(--gold)}
+.stat small{color:#bbb}
+section{padding:100px 0}
+.section-head{text-align:center;margin-bottom:55px}
+.section-head small{color:var(--gold);font-weight:800;letter-spacing:2px}
+.section-head h2{font-size:clamp(29px,4vw,43px);margin:12px 0}
+.section-head p{color:var(--muted);line-height:2}
+.services{background:#141414}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.service-card{
+ background:linear-gradient(145deg,#202020,#151515);
+ border:1px solid #ffffff12;border-radius:15px;
+ padding:32px 27px;transition:.35s;position:relative;overflow:hidden;
+}
+.service-card:before{
+ content:"";position:absolute;top:0;right:0;width:3px;height:0;
+ background:var(--gold);transition:.35s;
+}
+.service-card:hover{transform:translateY(-8px);border-color:#d6ad6060}
+.service-card:hover:before{height:100%}
+.service-icon{
+ width:58px;height:58px;border-radius:13px;
+ display:grid;place-items:center;background:#d6ad6018;
+ color:var(--gold);font-size:27px;margin-bottom:23px;
+}
+.service-card h3{font-size:20px;margin-bottom:12px}
+.service-card p{font-size:14px;color:#aaa;line-height:2}
+.service-card a{display:inline-block;color:var(--gold);margin-top:20px;font-weight:700}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;
+}
+.about-image{position:relative}
+.about-image img{
+ width:100%;height:430px;object-fit:cover;border-radius:18px;
+ filter:brightness(.8);
+}
+.about-image:after{
+ content:"";position:absolute;inset:15px -15px -15px 15px;
+ border:1px solid var(--gold);border-radius:18px;z-index:-1;
+}
+.about-text h2{font-size:38px;line-height:1.5;margin:14px 0 20px}
+.about-text p{color:#aaa;line-height:2.1;margin-bottom:20px}
+.checks{display:grid;gap:13px;margin:25px 0}
+.checks div{color:#ddd}
+.checks span{color:var(--gold);margin-left:10px}
+.portfolio{background:#141414}
+.portfolio-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.work{
+ height:300px;position:relative;overflow:hidden;border-radius:13px;
+ background:#222;
+}
+.work img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.work:hover img{transform:scale(1.1);filter:brightness(.55)}
+.work-info{
+ position:absolute;bottom:0;right:0;left:0;padding:25px;
+ background:linear-gradient(transparent,#000d);
+ transform:translateY(15px);opacity:.0;transition:.4s;
+}
+.work:hover .work-info{transform:translateY(0);opacity:1}
+.work-info h3{color:var(--gold2);font-size:20px}
+.work-info p{font-size:13px;color:#ddd}
+.process-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+}
+.step{
+ border:1px solid #ffffff15;padding:25px;border-radius:13px;
+ background:#171717;
+}
+.step b{font-size:35px;color:var(--gold);opacity:.8}
+.step h3{margin:12px 0}
+.step p{color:#999;font-size:13px;line-height:1.9}
+.cta{
+ background:linear-gradient(110deg,#2b2112,#17130e 60%,#241b0e);
+ border:1px solid #d6ad6040;border-radius:20px;
+ padding:60px 30px;text-align:center;
+}
+.cta h2{font-size:clamp(27px,4vw,42px);margin-bottom:15px}
+.cta p{color:#bbb;margin-bottom:27px;line-height:2}
+.contact-grid{
+ display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;
+}
+.contact-info h3{font-size:27px;margin-bottom:15px}
+.contact-info p{color:#aaa;line-height:2}
+.contact-item{
+ padding:17px;margin-top:13px;background:#1b1b1b;
+ border:1px solid #ffffff12;border-radius:10px;
+}
+.contact-item strong{color:var(--gold);display:block;margin-bottom:5px}
+form{
+ background:#191919;padding:28px;border-radius:15px;
+ border:1px solid #ffffff13;
+}
+input,textarea,select{
+ width:100%;padding:15px;margin-bottom:14px;
+ background:#101010;border:1px solid #ffffff20;
+ color:white;border-radius:8px;font-family:inherit;
+ outline:none;
+}
+input:focus,textarea:focus{border-color:var(--gold)}
+textarea{height:125px;resize:vertical}
+form button{width:100%;font-size:16px}
+footer{
+ padding:35px 0;border-top:1px solid #ffffff15;
+ text-align:center;color:#888;font-size:13px;
+}
+.footer-logo{font-size:26px;font-weight:900;color:white;margin-bottom:10px}
+.footer-logo span{color:var(--gold)}
+.whatsapp{
+ position:fixed;bottom:22px;left:22px;z-index:999;
+ width:58px;height:58px;border-radius:50%;
+ background:#20c76a;color:white;display:grid;place-items:center;
+ font-size:27px;box-shadow:0 5px 25px #20c76a50;
+ transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.1)}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+ nav{
+  display:none;position:absolute;top:76px;right:0;width:100%;
+  padding:25px;background:#111;flex-direction:column;
+  border-bottom:1px solid #d6ad6040;
+ }
+ nav.open{display:flex}
+ .menu{display:block}
+ .nav-btn{display:none}
+ .grid,.portfolio-grid{grid-template-columns:repeat(2,1fr)}
+ .about-grid,.contact-grid{grid-template-columns:1fr}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+ .hero{min-height:700px}
+ .hero p{font-size:15px}
+ .hero-stats{gap:25px}
+ .grid,.portfolio-grid,.process-grid{grid-template-columns:1fr}
+ section{padding:75px 0}
+ .work{height:270px}
+ .about-image img{height:300px}
+ .cta{padding:42px 20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#home" class="logo">ART <span>DESIGN.</span></a>
+  <nav id="nav">
+   <a href="#home">الرئيسية</a>
+   <a href="#services">خدماتنا</a>
+   <a href="#about">من نحن</a>
+   <a href="#portfolio">أعمالنا</a>
+   <a href="#contact">تواصل معنا</a>
+  </nav>
+  <a class="nav-btn" href="#contact">اطلب خدمتك الآن ↗</a>
+  <button class="menu" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">CREATIVITY • QUALITY • EXCELLENCE</div>
+   <h1>نصنع أفكارك<br><span>بشكل استثنائي</span></h1>
+   <p>
+    في ART DESIGN نحول أفكارك إلى تصاميم إبداعية
+    وهوية بصرية مميزة. كل تفصيلة نصنعها هدفها أن تجعل
+    علامتك التجارية مختلفة ولا تُنسى.
+   </p>
+   <div class="hero-actions">
+    <a class="btn" href="#contact">ابدأ مشروعك الآن ↗</a>
+    <a class="btn-outline" href="#portfolio">اكتشف أعمالنا</a>
+   </div>
+   <div class="hero-stats">
+    <div class="stat"><strong>CREATIVE</strong><small>أفكار خارج الصندوق</small></div>
+    <div class="stat"><strong>QUALITY</strong><small>اهتمام بأدق التفاصيل</small></div>
+    <div class="stat"><strong>DESIGN</strong><small>تصميم يعبر عنك</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="services" id="services">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>WHAT WE DO</small>
+   <h2>خدماتنا <span class="gold">الإبداعية</span></h2>
+   <p>كل ما تحتاجه علامتك التجارية في مكان واحد.</p>
+  </div>
+  <div class="grid">
+   <article class="service-card reveal">
+    <div class="service-icon">✦</div>
+    <h3>تصميم الجرافيك</h3>
+    <p>تصميمات إبداعية للسوشيال ميديا والإعلانات والمنشورات التي تلفت الانتباه.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+   <article class="service-card reveal">
+    <div class="service-icon">▣</div>
+    <h3>الطباعة والدعاية</h3>
+    <p>حلول تصميم وطباعة دعائية تساعدك على تقديم مشروعك بصورة مميزة.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+   <article class="service-card reveal">
+    <div class="service-icon">♡</div>
+    <h3>كروت المناسبات</h3>
+    <p>تصميم كروت دعوة وتهنئة للمناسبات بتفاصيل أنيقة ولمسات خاصة.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+   <article class="service-card reveal">
+    <div class="service-icon">♢</div>
+    <h3>الهدايا التذكارية</h3>
+    <p>أفكار هدايا مميزة للمناسبات والأشخاص والفعاليات الخاصة.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+   <article class="service-card reveal">
+    <div class="service-icon">◈</div>
+    <h3>الهوية البصرية</h3>
+    <p>تصميم عناصر بصرية متناسقة تمنح مشروعك شخصية واضحة ومميزة.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+   <article class="service-card reveal">
+    <div class="service-icon">◎</div>
+    <h3>تصميم الإعلانات</h3>
+    <p>أفكار إعلانية جذابة تساعدك في تقديم منتجاتك وخدماتك بشكل أفضل.</p>
+    <a href="#contact">اطلب الخدمة ←</a>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="about">
+ <div class="container about-grid">
+  <div class="about-image reveal">
+   <img src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1000&q=85" alt="مساحة عمل إبداعية">
+  </div>
+  <div class="about-text reveal">
+   <small class="gold">ABOUT ART DESIGN</small>
+   <h2>الإبداع ليس مجرد شكل...<span class="gold"> بل تجربة كاملة</span></h2>
+   <p>
+    نؤمن أن التصميم الجيد هو الذي يوصل فكرتك بوضوح
+    ويترك انطباعاً مميزاً لدى جمهورك. لذلك نهتم بالتفاصيل
+    ونبحث عن حلول إبداعية تناسب احتياجات كل عميل.
+   </p>
+   <div class="checks">
+    <div><span>✦</span> أفكار وتصميمات مبتكرة</div>
+    <div><span>✦</span> اهتمام بالتفاصيل والجودة</div>
+    <div><span>✦</span> حلول متنوعة للمشروعات والأفراد</div>
+    <div><span>✦</span> سهولة التواصل وطلب الخدمات</div>
+   </div>
+   <a href="#contact" class="btn">تواصل معنا</a>
+  </div>
+ </div>
+</section>
+
+<section class="portfolio" id="portfolio">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>OUR CREATIVE WORLD</small>
+   <h2>مساحة <span class="gold">الإبداع</span></h2>
+   <p>نماذج بصرية توضح أنواع الأعمال التي يمكن عرضها في معرضنا.</p>
+  </div>
+  <div class="portfolio-grid">
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1634942536790-2537dbf1a1a5?auto=format&fit=crop&w=800&q=85" alt="تصميم جرافيك">
+    <div class="work-info"><h3>تصميمات إبداعية</h3><p>تصميم وجرافيك</p></div>
+   </div>
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=85" alt="مطبوعات">
+    <div class="work-info"><h3>المطبوعات</h3><p>طباعة وتصميم</p></div>
+   </div>
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=85" alt="تصميم دعوات">
+    <div class="work-info"><h3>تصميم المناسبات</h3><p>دعوات وكروت</p></div>
+   </div>
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85" alt="فن وتصميم">
+    <div class="work-info"><h3>أفكار فنية</h3><p>فن وإبداع</p></div>
+   </div>
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=85" alt="هدايا">
+    <div class="work-info"><h3>هدايا مميزة</h3><p>هدايا وتذكارات</p></div>
+   </div>
+   <div class="work reveal">
+    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=85" alt="أفكار إبداعية">
+    <div class="work-info"><h3>أفكار جديدة</h3><p>إبداع وتخطيط</p></div>
+   </div>
+  </div>
+  <p style="text-align:center;color:#888;font-size:12px;margin-top:22px">
+   الصور المعروضة صور توضيحية، ويمكن استبدالها بأعمال الوكالة الحقيقية.
+  </p>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="section-head reveal">
+   <small>HOW WE WORK</small>
+   <h2>خطوات بسيطة لبدء <span class="gold">مشروعك</span></h2>
+   <p>من أول فكرة حتى استلام خدمتك.</p>
+  </div>
+  <div class="process-grid">
+   <div class="step reveal"><b>01</b><h3>تواصل معنا</h3><p>أخبرنا بفكرتك والخدمة التي تحتاجها.</p></div>
+   <div class="step reveal"><b>02</b><h3>تحديد التفاصيل</h3><p>نتعرف على احتياجاتك والتفاصيل المطلوبة.</p></div>
+   <div class="step reveal"><b>03</b><h3>التصميم والتنفيذ</h3><p>نعمل على تنفيذ فكرتك بعناية واهتمام.</p></div>
+   <div class="step reveal"><b>04</b><h3>استلام مشروعك</h3><p>تستلم العمل وتتواصل معنا لأي استفسار.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta reveal">
+   <small class="gold">LET'S CREATE SOMETHING GREAT</small>
+   <h2>هل لديك فكرة تستحق أن تظهر؟</h2>
+   <p>دعنا نساعدك في تحويلها إلى تصميم يلفت الانتباه ويعبر عنك.</p>
+   <a href="#contact" class="btn">ابدأ الآن ↗</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-head reveal">
+   <small>GET IN TOUCH</small>
+   <h2>خلينا نبدأ <span class="gold">مشروعك</span></h2>
+   <p>اكتب تفاصيل طلبك وسنتواصل معك عبر واتساب.</p>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info reveal">
+    <h3>نحن هنا لمساعدتك</h3>
+    <p>سواء كنت صاحب مشروع أو تبحث عن تصميم مميز لمناسبة خاصة، يسعدنا استقبال طلبك.</p>
+    <div class="contact-item"><strong>✦ اسم الوكالة</strong>ART DESIGN</div>
+    <div class="contact-item"><strong>✦ مجال العمل</strong>الدعاية والإعلان والتصميم والطباعة</div>
+    <div class="contact-item"><strong>✦ التواصل</strong>واتساب مباشر لطلب الخدمات والاستفسارات</div>
+   </div>
+   <form id="contactForm" class="reveal">
+    <input id="name" type="text" placeholder="الاسم بالكامل" required>
+    <input id="phone" type="tel" placeholder="رقم الهاتف" required>
+    <select id="service" required>
+     <option value="">اختر الخدمة المطلوبة</option>
+     <option>تصميم جرافيك</option>
+     <option>دعاية وإعلان</option>
+     <option>طباعة</option>
+     <option>كروت مناسبات</option>
+     <option>هدايا تذكارية</option>
+     <option>هوية بصرية</option>
+     <option>خدمة أخرى</option>
+    </select>
+    <textarea id="message" placeholder="اكتب تفاصيل طلبك..."></textarea>
+    <button class="btn" type="submit">إرسال الطلب عبر واتساب ↗</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-logo">ART <span>DESIGN.</span></div>
+  <p>نصنع أفكارك... ونمنحها شكلاً يستحق أن يُرى.</p>
+  <p style="margin-top:15px">© <span id="year"></span> ART DESIGN. جميع الحقوق محفوظة.</p>
+ </div>
+</footer>
+
+<a class="whatsapp" id="waFloat" href="#" target="_blank" aria-label="تواصل عبر واتساب">✆</a>
+
+<script>
+/* رقم التواصل - عدله إذا احتجت */
+const WHATSAPP_NUMBER = "2010117116974";
+
+function whatsappLink(message){
+ return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+}
+
+document.getElementById("waFloat").href =
+ whatsappLink("مرحباً ART DESIGN، أريد الاستفسار عن خدماتكم.");
+
+function toggleMenu(){
+ document.getElementById("nav").classList.toggle("open");
+}
+document.querySelectorAll("nav a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("nav").classList.remove("open");
+ });
+});
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const service=document.getElementById("service").value;
+ const message=document.getElementById("message").value.trim();
+ const text=
+ "مرحباً ART DESIGN\n"+
+ "الاسم: "+name+"\n"+
+ "رقم الهاتف: "+phone+"\n"+
+ "الخدمة المطلوبة: "+service+"\n"+
+ "تفاصيل الطلب: "+message;
+ window.open(whatsappLink(text),"_blank");
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
